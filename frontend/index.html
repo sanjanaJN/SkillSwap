@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillSwap | Teach one, learn one</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo"><span class="logo-mark">&#8644;</span> SkillSwap</div>
+    <div id="userbox" class="hidden">
+      <span id="avatar" class="avatar sm"></span>
+      <span id="username"></span>
+      <button id="logout" class="ghost">Log out</button>
+    </div>
+  </header>
+
+  <!-- landing + auth -->
+  <section id="auth" class="landing">
+    <div class="hero">
+      <span class="pill">Peer-to-peer learning</span>
+      <h2>Teach what you know.<br><span class="hl">Learn what you don't.</span></h2>
+      <p>Tell us the skills you can teach and the ones you want to pick up. We match you with students who need exactly what you have, and have exactly what you want.</p>
+      <div class="floaters">
+        <span class="f f1">Python</span><span class="f f2">Guitar</span><span class="f f3">Figma</span>
+        <span class="f f4">Public speaking</span><span class="f f5">Excel</span><span class="f f6">Photography</span>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <h3 id="auth-title">Welcome back</h3>
+      <p class="sub" id="auth-sub">Log in to see your matches</p>
+      <input id="name" placeholder="Full name" class="hidden">
+      <input id="email" type="email" placeholder="College email">
+      <input id="password" type="password" placeholder="Password">
+      <button id="auth-btn" class="big">Log in</button>
+      <p class="switch">
+        <span id="auth-switch-text">New here?</span>
+        <button id="auth-switch" class="link">Create an account</button>
+      </p>
+      <p id="auth-error" class="error"></p>
+    </div>
+  </section>
+
+  <!-- app -->
+  <main id="app" class="hidden">
+    <div class="banner">
+      <div>
+        <h2 id="hello"></h2>
+        <p>Keep your skills updated so we can find you better matches.</p>
+      </div>
+      <div class="stats">
+        <div><b id="st-teach">0</b><span>teaching</span></div>
+        <div><b id="st-learn">0</b><span>learning</span></div>
+        <div><b id="st-match">0</b><span>matches</span></div>
+      </div>
+    </div>
+
+    <nav>
+      <button data-tab="skills" class="active">My skills</button>
+      <button data-tab="matches">Matches <i id="b-matches" class="badge hidden"></i></button>
+      <button data-tab="requests">Requests <i id="b-requests" class="badge hidden"></i></button>
+    </nav>
+
+    <div id="tab-skills" class="tab">
+      <div class="card">
+        <h3>Add a skill</h3>
+        <div class="row">
+          <input id="skill-name" placeholder="e.g. python, guitar, photoshop">
+          <select id="skill-kind">
+            <option value="teach">I can teach</option>
+            <option value="learn">I want to learn</option>
+          </select>
+          <button id="add-skill">Add</button>
+        </div>
+        <p id="skill-error" class="error"></p>
+      </div>
+      <div class="two-col">
+        <div class="card teach"><h3>I can teach</h3><ul id="teach-list" class="chips"></ul></div>
+        <div class="card learn"><h3>I want to learn</h3><ul id="learn-list" class="chips"></ul></div>
+      </div>
+      <div class="card">
+        <h3>About me</h3>
+        <div class="row">
+          <input id="bio" maxlength="200" placeholder="Branch, semester, anything short">
+          <button id="save-bio">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-matches" class="tab hidden"><div id="match-list" class="grid"></div></div>
+    <div id="tab-requests" class="tab hidden"><div id="request-list"></div></div>
+  </main>
+
+  <!-- request popup -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="modal-title">Send a request</h3>
+      <textarea id="modal-msg" rows="3" maxlength="200"></textarea>
+      <div class="row end">
+        <button id="modal-cancel" class="ghost dark">Cancel</button>
+        <button id="modal-send">Send request</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
